@@ -1,3 +1,4 @@
+import os
 import psycopg2
 from tabulate import tabulate
 from getpass import getpass
@@ -5,7 +6,7 @@ from getpass import getpass
 con = psycopg2.connect(
     database="cs623_project",
     user="postgres",
-    password=getpass("Enter PostgreSQL password: "),
+    password=os.getenv("PGPASSWORD") or getpass("Enter PostgreSQL password: "),
     host="localhost",
     port="5432"
 )
